@@ -1,3 +1,4 @@
+cat << 'EOF' > main.py
 from starlette.applications import Starlette
 from starlette.responses import HTMLResponse, JSONResponse, StreamingResponse, Response
 from starlette.staticfiles import StaticFiles
@@ -705,4 +706,5 @@ app = Starlette(debug=False, routes=routes)
 if __name__ == "__main__":
     import uvicorn
     port = int(os.environ.get("PORT", 8000))
-    uvicorn.run("main_termux:app", host="0.0.0.0", port=port, reload=False)
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False)
+EOF
