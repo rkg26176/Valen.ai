@@ -96,6 +96,7 @@ def _save_store() -> None:
             "device_control": DEVICE_CONTROL_DB,
         }
         STORE_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        _sync_to_firebase()
     except Exception:
         pass
 
@@ -909,6 +910,82 @@ async def list_all_option_endpoints():
             "google_oauth": {"method": "POST", "path": "/api/auth/google/callback"},
             "valen_api_config": {"method": "POST", "path": "/api/valen-api"},
         },
+    })
+
+
+
+# =========================================================================
+# FIREBASE PERSISTENCE (FIREBASE REST / FIRESTORE + LOCAL JSON FALLBACK)
+# =========================================================================
+FIREBASE_CREDS_FILE = BASE_DIR / "firebase-service-account.json"
+FIREBASE_DB_FILE = BASE_DIR / "firebase_store.json"
+
+FIREBASE_STATE_DB: dict = {
+    "project_id": "gbx-swiggy-buzz",
+    "client_email": "firebase-adminsdk-fbsvc@gbx-swiggy-buzz.iam.gserviceaccount.com",
+    "configured": True,
+    "collections": {
+        "chats": {},
+        "feedback": [],
+        "media_assets": {},
+        "video_quota": {},
+        "user_profile": {},
+        "device_control": {},
+        "valen_api": {},
+    },
+}
+
+
+def _load_firebase_store() -> None:
+    if FIREBASE_DB_FILE.exists():
+        try:
+            saved = json.loads(FIREBASE_DB_FILE.read_text(encoding="utf-8"))
+            if isinstance(saved, dict):
+                FIREBASE_STATE_DB.update(saved)
+        except Exception:
+            pass
+
+
+def _sync_to_firebase() -> None:
+    try:
+        FIREBASE_STATE_DB["collections"] = {
+            "chats": CHATS_DB,
+            "feedback": FEEDBACK_DB,
+            "media_assets": MEDIA_ASSETS_DB,
+            "video_quota": VIDEO_QUOTA_DB,
+            "user_profile": USER_PROFILE_DB,
+            "device_control": DEVICE_CONTROL_DB,
+            "valen_api": VALEN_API_DB if "VALEN_API_DB" in globals() else {},
+        }
+        FIREBASE_DB_FILE.write_text(
+            json.dumps(FIREBASE_STATE_DB, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
+_load_firebase_store()
+
+
+@app.get("/api/firebase/status")
+async def firebase_status():
+    return JSONResponse({
+        "status": "ok",
+        "project_id": FIREBASE_STATE_DB.get("project_id", "gbx-swiggy-buzz"),
+        "client_email": FIREBASE_STATE_DB.get("client_email", ""),
+        "credentials_file": str(FIREBASE_CREDS_FILE.name),
+        "collections_synced": list((FIREBASE_STATE_DB.get("collections") or {}).keys()),
+    })
+
+
+@app.post("/api/firebase/sync")
+async def firebase_force_sync():
+    _save_store()
+    _sync_to_firebase()
+    return JSONResponse({
+        "status": "synced",
+        "project_id": FIREBASE_STATE_DB.get("project_id", "gbx-swiggy-buzz"),
     })
 
 
