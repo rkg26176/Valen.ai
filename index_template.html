@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Valen.Ai" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Valen.Ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body data-theme="dark">
+  <div id="brand-backdrop" class="brand-backdrop"></div>
+
+  <header id="app-header" class="app-header" aria-label="Primary Header">
+    <div class="header-left">
+      <button id="menu-toggle-btn" class="two-line-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="line line-top"></span>
+        <span class="line line-bottom"></span>
+      </button>
+
+      <a href="/" id="brand-mark" class="brand-mark is-splashing" aria-label="Valen.Ai Home">
+        <span class="brand-valen">Valen</span><span class="brand-dot">.</span><span class="brand-ai">Ai</span>
+      </a>
+
+      <button
+        id="header-device-ctrl-btn"
+        class="header-device-ctrl-btn hidden"
+        type="button"
+        title="Device Control"
+        aria-label="Open Device Control"
+      >
+        <svg class="phone-gear-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="2.5" width="11" height="19" rx="2.3" />
+          <line x1="8" y1="5.5" x2="11" y2="5.5" />
+          <circle cx="9.5" cy="18.5" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="17.8" cy="16.8" r="2.2" />
+          <path d="M17.8 13.4v1.2M17.8 19v1.2M14.4 16.8h1.2M20 16.8h1.2M15.4 14.4l.85.85M19.35 18.35l.85.85M20.2 14.4l-.85.85M16.25 18.35l-.85.85" stroke-width="1.6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="header-right" id="header-actions">
+      <button
+        id="chat-mode-btn"
+        class="icon-circle-btn mode-permanent"
+        type="button"
+        title="Permanent Chat (Click for 24h Temporary Chat)"
+        aria-label="Toggle Temporary or Permanent Chat"
+      >
+        <svg class="circle-ring" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" />
+        </svg>
+        <svg class="pencil-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+      </button>
+
+      <button id="theme-toggle-btn" class="header-icon-btn" type="button" title="Toggle Day / Night Theme" aria-label="Toggle Day or Night Theme">
+        <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+
+      <button type="button" id="header-signup-btn" class="header-signup-btn hidden" aria-label="Sign up">Sign up</button>
+
+      <div class="menu-wrapper" id="header-three-dot-wrapper">
+        <button id="three-dot-btn" class="header-icon-btn" type="button" title="Chat Options" aria-label="More Options" aria-haspopup="true" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="19" r="1.8" />
+          </svg>
+        </button>
+
+        <div id="three-dot-dropdown" class="dropdown-menu" role="menu">
+          <button type="button" class="dropdown-item" data-action="share" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Share</span>
+          </button>
+          <button type="button" class="dropdown-item" data-action="pin" role="menuitem">
+            <svg id="pin-icon-normal" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="17" x2="12" y2="22"/>
+              <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>
+            </svg>
+            <svg id="pin-icon-slashed" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="2" y1="2" x2="22" y2="22"/>
+              <line x1="12" y1="17" x2="12" y2="22"/>
+              <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h12"/>
+              <path d="M15 9.34V6h1a2 2 0 0 0 0-4H7.89"/>
+            </svg>
+            <span id="pin-label">Pin</span>
+          </button>
+          <button type="button" class="dropdown-item" data-action="rename" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            <span>Rename</span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item" data-action="help" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Help</span>
+          </button>
+          <button type="button" class="dropdown-item" data-action="feedback" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Feedback</span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item danger" data-action="delete" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="status-strip" class="status-strip hidden">
+    <span id="temp-badge" class="status-pill temp-pill hidden">24h Temporary Chat</span>
+    <span id="pin-badge" class="status-pill pin-pill hidden">Pinned</span>
+  </div>
+
+  <main id="app-workspace" class="app-workspace">
+    <div id="empty-state" class="empty-state">
+      <div class="empty-orb"></div>
+      <h1 class="empty-title">Valen<span class="brand-dot">.</span><span class="brand-ai">Ai</span></h1>
+      <p id="empty-subtitle" class="empty-subtitle">Permanent chat active. Ask anything to begin.</p>
+    </div>
+
+    <div id="chat-feed" class="chat-feed hidden" aria-live="polite"></div>
+  </main>
+
+  <input type="file" id="input-camera" accept="image/*" capture="environment" class="hidden" />
+  <input type="file" id="input-photos" accept="image/*,video/*" multiple class="hidden" />
+  <input type="file" id="input-files" multiple class="hidden" />
+
+    <!-- Live Voice Call Overlay Stage (Opens from Composer Live Button) -->
+  <section id="live-call-stage" class="live-call-stage hidden" aria-label="Valen.Ai Live Conversation">
+    <div class="live-call-orb-wrap">
+      <div id="live-golden-core" class="live-golden-core" aria-hidden="true">
+        <canvas id="live-golden-canvas" width="260" height="220"></canvas>
+      </div>
+      <div class="live-call-status-block">
+        <span id="live-call-status" class="live-call-status">Listening...</span>
+        <small id="live-call-substatus" class="live-call-substatus">Friendly live voice active</small>
+      </div>
+    </div>
+
+    <div id="live-call-controls" class="live-call-controls" role="group" aria-label="Call Controls">
+      <button type="button" id="live-mute-btn" class="live-ctrl-btn" title="Mute Microphone" aria-label="Mute or unmute microphone" aria-pressed="false">
+        <svg id="live-mic-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+        <svg id="live-mic-off-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="2" x2="22" y2="22"/>
+          <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/>
+          <path d="M5 10v2a7 7 0 0 0 12 5"/>
+          <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/>
+          <path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+        <span id="live-mute-label">Mute</span>
+      </button>
+
+      <button type="button" id="live-speaker-btn" class="live-ctrl-btn is-active" title="Speaker On / Off" aria-label="Toggle speaker output" aria-pressed="true">
+        <svg id="live-spk-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="live-spk-off-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <span id="live-speaker-label">Speaker</span>
+      </button>
+
+      <button type="button" id="live-end-btn" class="live-ctrl-btn end-call" title="End Live Call" aria-label="End live call">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+          <line x1="22" y1="2" x2="2" y2="22"/>
+        </svg>
+        <span>End</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Persistent Floating Golden Orb + Long-Press Quick Menu (Mute & End Call) -->
+  <div id="floating-orb-menu" class="floating-orb-menu hidden" role="menu" aria-label="Floating Golden Orb Actions">
+    <button type="button" id="float-orb-mute-btn" class="float-orb-action-btn" role="menuitem">
+      <span id="float-orb-mute-label">Mute</span>
+    </button>
+    <button type="button" id="float-orb-end-btn" class="float-orb-action-btn danger" role="menuitem">
+      <span>End Call</span>
+    </button>
+  </div>
+  <div id="floating-golden-orb" class="floating-golden-orb hidden" role="button" tabindex="0" aria-label="Valen.Ai Golden Orb — Drag to move, Tap to open, Long-press for Mute and End Call">
+    <span class="floating-orb-ring"></span>
+    <span class="floating-orb-core"></span>
+  </div>
+
+  <footer class="composer-dock">
+    <div class="composer-column">
+      <div id="attachment-tray" class="attachment-tray hidden" aria-label="Attached items"></div>
+
+      <form id="chat-form" class="composer-shell" autocomplete="off">
+        <div class="plus-wrapper">
+          <button type="button" id="composer-plus-btn" class="composer-circle-btn plus-btn" title="Attach or Add Tool" aria-label="Open attachment sheet" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="composer-input-wrap">
+          <span id="faded-watermark" class="faded-watermark" aria-hidden="true" data-i18n="ask_valen">Ask Valen</span>
+          <div id="voice-wave-box" class="voice-wave-box hidden" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <textarea
+            id="chat-input"
+            class="composer-textarea"
+            rows="1"
+            aria-label="Message Valen.Ai"
+          ></textarea>
+        </div>
+
+        <div class="composer-right-controls">
+          <button type="button" id="composer-mic-btn" class="composer-circle-btn mic-btn" title="Voice Input" aria-label="Voice input">
+            <svg id="mic-icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+            <svg id="mic-icon-stop" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+            </svg>
+          </button>
+
+          <button type="button" id="composer-live-btn" class="composer-circle-btn live-btn" title="Valen Live Talk" aria-label="Start Live Voice Conversation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <line x1="6" y1="10" x2="6" y2="14" />
+              <line x1="10" y1="7" x2="10" y2="17" />
+              <line x1="14" y1="5" x2="14" y2="19" />
+              <line x1="18" y1="9" x2="18" y2="15" />
+            </svg>
+          </button>
+
+          <button type="submit" id="composer-send-btn" class="composer-circle-btn send-btn hidden" title="Send Message" aria-label="Send Message">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5" />
+              <polyline points="5 12 12 5 19 12" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <div id="camera-modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card camera-modal-card" role="dialog" aria-modal="true" aria-label="Capture Photo">
+      <div class="camera-modal-head">
+        <h3 class="modal-title">Valen.Ai Camera</h3>
+        <button type="button" id="camera-switch-btn" class="modal-btn secondary">Flip</button>
+      </div>
+      <div class="camera-viewport">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <canvas id="camera-canvas" class="hidden"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="camera-close-btn" class="modal-btn secondary">Cancel</button>
+        <button type="button" id="camera-snap-btn" class="modal-btn primary">Capture Photo</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Left Slide-Out Sidebar Drawer (Triggered by Top-Left Two-Line Button) -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+  <aside id="left-sidebar" class="left-sidebar" aria-label="Valen.Ai Navigation Drawer">
+    <!-- Top Fixed Drawer Header: Valen.Ai on Left + Search Toggle & Close (X) on Right -->
+    <div class="drawer-top-bar">
+      <a href="/" id="drawer-brand-link" class="drawer-brand">
+        <span class="brand-valen">Valen</span><span class="brand-dot">.</span><span class="brand-ai">Ai</span>
+      </a>
+
+      <div class="drawer-top-actions">
+        <button type="button" id="drawer-search-toggle-btn" class="drawer-icon-btn" title="Search Chats" aria-label="Search chats">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+        <button type="button" id="drawer-close-btn" class="drawer-icon-btn" title="Close Menu" aria-label="Close menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Input Bar (Filters Saved Chat Titles Live) -->
+    <div id="drawer-search-wrap" class="drawer-search-wrap hidden">
+      <input
+        type="text"
+        id="drawer-search-input"
+        class="drawer-search-input"
+        placeholder="Search saved chats..."
+        aria-label="Search saved chats"
+      />
+      <button type="button" id="drawer-search-clear-btn" class="drawer-search-clear hidden" aria-label="Clear search">×</button>
+    </div>
+
+    <!-- Scrollable Drawer Middle: Primary Actions + Pinned & History Chats -->
+    <div class="drawer-body">
+      <nav class="drawer-primary-nav" aria-label="Primary actions">
+        <button type="button" class="drawer-nav-item" id="drawer-new-chat-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span data-i18n="new_chat">New Chat</span>
+        </button>
+
+        <button type="button" class="drawer-nav-item" id="drawer-image-gen-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <span data-i18n="image">Image</span>
+        </button>
+
+        <button type="button" class="drawer-nav-item" id="drawer-video-gen-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7" />
+            <rect x="1" y="5" width="15" height="14" rx="2" />
+          </svg>
+          <span data-i18n="video">Video</span>
+        </button>
+
+        <button type="button" class="drawer-nav-item" id="drawer-valen-api-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          <span data-i18n="valen_api">Valen API</span>
+        </button>
+      </nav>
+
+      <!-- Signed-Out History Gate: Centered Sign Up Prompt inside History Area -->
+      <div id="drawer-signed-out-history-cta" class="drawer-signed-out-cta hidden">
+        <p class="drawer-signed-out-text">Sign up to save and view your chat history.</p>
+        <button type="button" id="drawer-history-signup-btn" class="drawer-center-signup-btn">Sign up</button>
+      </div>
+
+      <!-- Signed-In History Wrapper -->
+      <div id="drawer-signed-in-history-wrap" class="drawer-signed-in-history-wrap">
+        <!-- Pinned Chats Section (Automatically appears at top when any chat is pinned) -->
+        <div id="drawer-pinned-section" class="drawer-section hidden">
+          <div class="drawer-section-label" data-i18n="pinned">Pinned</div>
+          <div id="drawer-pinned-list" class="drawer-chat-list"></div>
+        </div>
+
+        <!-- Chat History Section (Newest at top, older chats pushed downward) -->
+        <div class="drawer-section">
+          <div class="drawer-section-label" data-i18n="chat_history">Chat History</div>
+          <div id="drawer-history-list" class="drawer-chat-list"></div>
+          <div id="drawer-empty-history" class="drawer-empty-note" data-i18n="no_chats">No matching chats found.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Pinned Account Bar + Settings Trigger -->
+    <div id="drawer-account-footer" class="drawer-account-footer">
+      <!-- Signed-Out State: Blue Sign In Button -->
+      <div id="account-signed-out" class="account-signed-out">
+        <button type="button" id="account-signin-btn" class="account-signin-btn" data-i18n="sign_in">Sign in</button>
+      </div>
+
+      <!-- Signed-In State: Email Avatar Logo + User Name -->
+      <div id="account-signed-in" class="account-signed-in hidden">
+        <div id="account-avatar" class="account-avatar" aria-hidden="true"></div>
+        <div class="account-meta">
+          <strong id="account-name-label" class="account-name"></strong>
+          <small id="account-email-label" class="account-email"></small>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Settings Gear Button -->
+      <button type="button" id="drawer-settings-btn" class="drawer-settings-btn" title="Settings" aria-label="Open Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Settings Panel & Sub-Menus Overlay inside Drawer -->
+    <div id="drawer-settings-panel" class="drawer-settings-panel hidden" aria-label="Account and App Settings">
+      <div class="settings-panel-header">
+        <button type="button" id="settings-back-btn" class="settings-back-btn" aria-label="Back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span id="settings-panel-title" data-i18n="settings">Settings</span>
+        </button>
+      </div>
+
+      <div id="settings-main-list" class="settings-scroll-list">
+        <button type="button" class="settings-row-btn" data-subview="manage_account">
+          <span data-i18n="manage_account">Manage Account</span>
+          <small>Switch / change account</small>
+        </button>
+        <button type="button" class="settings-row-btn is-disabled-temp" data-subview="user_limit" aria-disabled="true">
+          <span data-i18n="user_limit">User Limit</span>
+          <small>Temporarily disabled</small>
+        </button>
+
+        <div class="settings-group-label" data-i18n="personalize">Personalize</div>
+        <button type="button" class="settings-row-btn" data-subview="language">
+          <span data-i18n="language">Language</span>
+          <small id="settings-current-lang-badge">English</small>
+        </button>
+        <button type="button" class="settings-row-btn" data-subview="notifications">
+          <span data-i18n="notifications">Notifications</span>
+          <small data-i18n="notifications_sub">Allow / toggle alerts</small>
+        </button>
+        <button type="button" class="settings-row-btn" data-subview="personal_intelligence">
+          <span data-i18n="personal_intelligence">Personal Intelligence</span>
+          <small>Memory &amp; smart context</small>
+        </button>
+        <button type="button" class="settings-row-btn" data-subview="theme">
+          <span data-i18n="theme">Theme</span>
+          <small>Day / Night mode</small>
+        </button>
+        <button type="button" class="settings-row-btn" data-subview="voice">
+          <span data-i18n="voice">Voice</span>
+          <small>Language &amp; speech mode</small>
+        </button>
+        <button type="button" class="settings-row-btn" data-subview="media">
+          <span data-i18n="media">Media</span>
+          <small>Audio &amp; image quality</small>
+        </button>
+        <button type="button" class="settings-row-btn" data-subview="device_control">
+          <span data-i18n="device_control">Device Control</span>
+          <small>Coming soon</small>
+        </button>
+
+        <div class="settings-group-label" data-i18n="data_privacy">Data &amp; Privacy</div>
+        <button type="button" class="settings-row-btn" data-subview="import_memory">
+          <span data-i18n="import_memory">Import Memory</span>
+          <small>Import saved chats &amp; notes</small>
+        </button>
+
+        <div class="settings-divider"></div>
+        <button type="button" id="settings-auth-action-btn" class="settings-row-btn">
+          <span id="settings-auth-action-title">Sign in</span>
+          <small id="settings-auth-action-sub">Continue with Google</small>
+        </button>
+      </div>
+
+      <div id="settings-subview-content" class="settings-scroll-list hidden"></div>
+    </div>
+
+    <!-- Valen API Panel Overlay inside Two-Line Drawer -->
+    <div id="drawer-valen-api-panel" class="drawer-settings-panel hidden" aria-label="Valen API Configuration and Endpoints">
+      <div class="settings-panel-header">
+        <button type="button" id="valen-api-back-btn" class="settings-back-btn" aria-label="Back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span data-i18n="valen_api">Valen API</span>
+        </button>
+      </div>
+      <div id="valen-api-content" class="settings-scroll-list"></div>
+    </div>
+  </aside>
+
+  <!-- Long-Press Context Menu for Saved Chat Items (Share, Pin/Unpin, Rename, Delete) -->
+  <div id="chat-item-context-backdrop" class="modal-backdrop hidden">
+    <div id="chat-item-context-card" class="chat-context-card" role="menu" aria-label="Chat Actions">
+      <div id="chat-context-title" class="chat-context-title">Chat</div>
+      <button type="button" class="dropdown-item" data-ctx-action="share" role="menuitem">
+        <span>Share</span>
+      </button>
+      <button type="button" class="dropdown-item" data-ctx-action="pin" role="menuitem">
+        <span id="ctx-pin-label">Pin</span>
+      </button>
+      <button type="button" class="dropdown-item" data-ctx-action="rename" role="menuitem">
+        <span>Rename</span>
+      </button>
+      <button type="button" class="dropdown-item danger" data-ctx-action="delete" role="menuitem">
+        <span>Delete</span>
+      </button>
+    </div>
+  </div>
+
+    <!-- Half-Screen Slide-Up Attachment Sheet (Triggered by Bottom Composer + Button) -->
+  <div id="plus-sheet-backdrop" class="sheet-backdrop hidden"></div>
+  <section id="plus-bottom-sheet" class="plus-bottom-sheet" role="dialog" aria-modal="true" aria-label="Attachments and Tools">
+    <div class="sheet-grab-bar" aria-hidden="true"><span></span></div>
+
+    <!-- Top Large Action Tiles: Photos, Camera, Files -->
+    <div class="sheet-primary-grid">
+      <button type="button" class="sheet-big-tile" data-plus-action="photos">
+        <span class="sheet-tile-icon photo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+        </span>
+        <strong data-i18n="photos">Photos</strong>
+      </button>
+
+      <button type="button" class="sheet-big-tile" data-plus-action="camera">
+        <span class="sheet-tile-icon cam">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+        </span>
+        <strong data-i18n="camera">Camera</strong>
+      </button>
+
+      <button type="button" class="sheet-big-tile" data-plus-action="files">
+        <span class="sheet-tile-icon file">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+        </span>
+        <strong data-i18n="files">Files</strong>
+      </button>
+    </div>
+
+    <div class="sheet-divider"></div>
+
+    <!-- Compact Secondary Text Rows Below: Screen Share, Location, Web Search, Code Block -->
+    <div class="sheet-compact-list">
+      <button type="button" class="sheet-compact-row" data-plus-action="screen_share">
+        <span class="sheet-compact-dot screen"></span>
+        <span class="sheet-compact-title" data-i18n="screen_share">Screen Share</span>
+        <span class="sheet-compact-sub">Capture &amp; share live screen</span>
+      </button>
+
+      <button type="button" class="sheet-compact-row" data-plus-action="location">
+        <span class="sheet-compact-dot map"></span>
+        <span class="sheet-compact-title" data-i18n="location">Location</span>
+        <span class="sheet-compact-sub">Attach live GPS map</span>
+      </button>
+
+      <button type="button" class="sheet-compact-row" data-plus-action="web_search">
+        <span class="sheet-compact-dot web"></span>
+        <span class="sheet-compact-title" data-i18n="web_search">Web Search</span>
+        <span class="sheet-compact-sub">Live internet lookup</span>
+      </button>
+
+      <button type="button" class="sheet-compact-row" data-plus-action="code">
+        <span class="sheet-compact-dot code"></span>
+        <span class="sheet-compact-title" data-i18n="code_block">Code Block</span>
+        <span class="sheet-compact-sub">Paste script or JSON</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Google Account Chooser & Confirmation OAuth Modal -->
+  <div id="google-oauth-backdrop" class="modal-backdrop hidden">
+    <div class="google-oauth-card" role="dialog" aria-modal="true" aria-labelledby="google-oauth-heading">
+      <div class="google-oauth-topbar">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </div>
+
+      <!-- Step 1: Browser Logged-in Google Accounts List -->
+      <div id="google-step-accounts" class="google-oauth-body">
+        <h3 id="google-oauth-heading" class="google-oauth-title">Choose an account</h3>
+        <p class="google-oauth-sub">to continue to <strong>Valen.Ai</strong></p>
+
+        <div id="google-accounts-list" class="google-accounts-list"></div>
+
+        <button type="button" id="google-use-another-btn" class="google-account-row another-row">
+          <span class="google-another-icon">+</span>
+          <span class="google-account-info">
+            <strong>Use another account</strong>
+            <small>Enter a different Gmail / Google email</small>
+          </span>
+        </button>
+
+        <div id="google-custom-entry" class="google-custom-entry hidden">
+          <input type="text" id="google-custom-name" class="modal-input" placeholder="Full Name" />
+          <input type="email" id="google-custom-email" class="modal-input" placeholder="Email address" />
+          <button type="button" id="google-custom-next-btn" class="modal-btn primary">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Permission & Account Confirmation Screen -->
+      <div id="google-step-confirm" class="google-oauth-body hidden">
+        <h3 class="google-oauth-title">Confirm sign-in to Valen.Ai</h3>
+        <div class="google-selected-chip">
+          <span id="google-confirm-avatar" class="google-acc-avatar"></span>
+          <div class="google-account-info">
+            <strong id="google-confirm-name"></strong>
+            <small id="google-confirm-email"></small>
+          </div>
+        </div>
+        <p class="google-consent-text">
+          By continuing, Google will share your name, email address, and profile picture with <strong>Valen.Ai</strong> to sync your chats and preferences.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="google-confirm-back-btn" class="modal-btn secondary">Back</button>
+          <button type="button" id="google-confirm-continue-btn" class="modal-btn primary">Continue</button>
+        </div>
+      </div>
+
+      <div class="google-oauth-footer">
+        <button type="button" id="google-oauth-cancel-btn" class="modal-btn secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="valen-modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <h3 id="modal-title" class="modal-title">Modal</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <input id="modal-input" class="modal-input hidden" type="text" />
+      <textarea id="modal-textarea" class="modal-textarea hidden" rows="4"></textarea>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn" class="modal-btn secondary">Cancel</button>
+        <button type="button" id="modal-confirm-btn" class="modal-btn primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="valen-toast" class="valen-toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
